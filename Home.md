@@ -4,6 +4,10 @@ This repository (excluding this README.md) constitutes a template for packaging 
 
 Two variations are provided depending on how the packaging files are tracked.
 
+## References
+
+* [Setting up to start packaging](user_setup).
+
 ## Native package
 
 When the packaging files ('debian/' sub-directory) is tracked along with the module source.
@@ -12,7 +16,7 @@ This is suitable when the module author has also done the packaging.
 
 This is denoted by a version number without a dash '-'.
 
-Also see [instructions for applying the native template](native_template).
+Also see [instructions for applying the native template](native_template) to a new module.
 
 ## Non-native package
 
@@ -28,4 +32,4 @@ utility is recommended.
 The non-native template is found on the
 [master branch](https://github.com/epicsdeb/epics-template/tree/master)
 
-Also see [instructions for applying the non-native template](master_template).
+Also see [instructions for applying the non-native template](master_template) to a new module.
