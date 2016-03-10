@@ -71,3 +71,31 @@ sed -i -e 's|lib<packagename>1|lib<packagename><version>|' debian/control
 It will also be necessary to change package version from ```1-1``` to ```<version>-1``` in the ```debian/changelog``` and from ```lib<packagename>1``` to ```lib<packagename><version>``` in two places in debian/control.
 
 This will become a regular activity when the upstream version number changes.
+
+Now add and commit the template files.
+
+```
+git add debian
+git commit -m 'Start debian/ packaging'
+```
+
+Now do a test build
+
+```
+git-buildpackage -b -us -uc
+```
+
+If this succeeds then check to see if all necessary files are included
+
+```
+find debian/epics-<packagename>-dev -not -type d
+find debian/lib<packagename><version> -not -type d
+```
+
+If so, then great.  Otherwise it will be necessary to either adjust the install location, or create a custom install list for one or both of the binary packages (see the
+[dh_install manpage](http://manpages.ubuntu.com/manpages/trusty/man1/dh_install.1.html)
+) as a starting point.
+
+When doing test builds to be installed locally it is helpful to temporarily (don't commit it) add a '~' to the end of the version number in ```debian/changelong```.
+This will allow the final "production" build version to be considered higher than the test build,
+so apt will upgrade to the "production" build when it appears.
