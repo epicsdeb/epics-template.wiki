@@ -64,7 +64,7 @@ Now apply the template
 curl -L 'https://github.com/epicsdeb/epics-template/archive/master.tar.gz' \
 | tar --strip-components=1 --exclude=README.md -xzv
 sed -i -e 's|PACKAGENAME|<packagename>|g' debian/c*
-sed -i -e 's|1-1|<version>-1|' debian/changelog
+sed -i -e 's|(1-1)|(<version>-1)|' debian/changelog
 sed -i -e 's|lib<packagename>1|lib<packagename><version>|' debian/control
 ```
 
